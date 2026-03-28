@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership Newspapers — Journalist Onboarding Pipeline</title>
+<style>
+:root {
+  --primary: #1a3a5c;
+  --primary-light: #2a5a8c;
+  --accent: #c8102e;
+  --accent-light: #e8384f;
+  --green: #22863a;
+  --green-light: #e6f4ea;
+  --orange: #e36209;
+  --orange-light: #fff3e0;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #1a1a2e;
+  --text-light: #5a6677;
+  --border: #dde3eb;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --radius: 12px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+/* Header */
+.header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,0.15); }
+.header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
+.logo-area { display: flex; align-items: center; gap: 14px; }
+.logo-icon { width: 44px; height: 44px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+.logo-text h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+.logo-text span { font-size: 0.75rem; opacity: 0.8; }
+.header-actions { display: flex; gap: 10px; }
+.header-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+.header-btn:hover { background: rgba(255,255,255,0.25); }
+.header-btn.accent { background: var(--accent); border-color: var(--accent); }
+
+/* Progress Bar */
+.progress-section { background: white; border-bottom: 1px solid var(--border); padding: 20px 24px; }
+.progress-inner { max-width: 1200px; margin: 0 auto; }
+.progress-bar-container { display: flex; align-items: center; gap: 4px; margin-top: 10px; }
+.progress-step { flex: 1; height: 6px; border-radius: 3px; background: var(--border); transition: background 0.4s; cursor: pointer; }
+.progress-step.active { background: var(--primary); }
+.progress-step.completed { background: var(--green); }
+.progress-labels { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.7rem; color: var(--text-light); }
+.progress-info { display: flex; justify-content: space-between; align-items: center; }
+.progress-info h3 { font-size: 0.95rem; color: var(--primary); }
+.progress-info span { font-size: 0.85rem; color: var(--text-light); }
+
+/* Main Layout */
+.main { max-width: 1200px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+@media (max-width: 900px) { .main { grid-template-columns: 1fr; } }
+
+/* Sidebar */
+.sidebar { display: flex; flex-direction: column; gap: 8px; }
+.nav-item { padding: 12px 16px; border-radius: var(--radius); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 10px; font-size: 0.9rem; border: 1px solid transparent; background: var(--card); }
+.nav-item:hover { border-color: var(--primary); background: #eef3f9; }
+.nav-item.active { background: var(--primary); color: white; border-color: var(--primary); }
+.nav-item .nav-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.nav-item.active .nav-icon { background: rgba(255,255,255,0.2); }
+.nav-item:not(.active) .nav-icon { background: #eef3f9; }
+.nav-item .nav-label { display: flex; flex-direction: column; }
+.nav-item .nav-sub { font-size: 0.7rem; opacity: 0.7; }
+.nav-item .check { margin-left: auto; font-size: 1rem; }
+
+/* Content area */
+.content { min-height: 70vh; }
+.panel { display: none; animation: fadeIn 0.3s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+/* Cards */
+.card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.card h2 { font-size: 1.3rem; margin-bottom: 6px; color: var(--primary); }
+.card h3 { font-size: 1.05rem; margin: 18px 0 8px; color: var(--primary); }
+.card p { color: var(--text-light); margin-bottom: 12px; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.badge { font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
+.badge-author { background: #e3f2fd; color: #1565c0; }
+.badge-editor { background: #fce4ec; color: #c62828; }
+.badge-both { background: #e8eaf6; color: #283593; }
+
+/* Steps */
+.step-list { list-style: none; counter-reset: steps; }
+.step-list li { padding: 16px 16px 16px 60px; border-left: 3px solid var(--border); margin-left: 16px; position: relative; margin-bottom: 4px; }
+.step-list li:last-child { border-left-color: transparent; }
+.step-list li::before { counter-increment: steps; content: counter(steps); position: absolute; left: -16px; top: 14px; width: 32px; height: 32px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+.step-list li h4 { font-size: 0.95rem; margin-bottom: 4px; }
+.step-list li p { font-size: 0.85rem; margin: 0; }
+
+/* Workflow visual */
+.workflow-flow { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; align-items: center; }
+.wf-node { padding: 12px 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; text-align: center; min-width: 120px; }
+.wf-draft { background: #e3f2fd; color: #1565c0; border: 2px solid #90caf9; }
+.wf-pending { background: #fff3e0; color: #e65100; border: 2px solid #ffcc80; }
+.wf-review { background: #fce4ec; color: #c62828; border: 2px solid #ef9a9a; }
+.wf-published { background: #e8f5e9; color: #2e7d32; border: 2px solid #a5d6a7; }
+.wf-arrow { font-size: 1.4rem; color: var(--text-light); }
+
+/* Tabs */
+.tab-row { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 2px solid var(--border); }
+.tab-btn { padding: 10px 20px; border: none; background: none; cursor: pointer; font-size: 0.9rem; color: var(--text-light); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Checklist */
+.checklist { list-style: none; }
+.checklist li { padding: 12px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #f0f2f5; cursor: pointer; border-radius: 8px; transition: background 0.2s; }
+.checklist li:hover { background: #f8f9fb; }
+.checklist li .ck-box { width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; font-size: 0.8rem; }
+.checklist li.done .ck-box { background: var(--green); border-color: var(--green); color: white; }
+.checklist li.done .ck-text { text-decoration: line-through; opacity: 0.6; }
+
+/* FAQ / Accordion */
+.accordion { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+.acc-header { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.9rem; background: #fafbfc; transition: background 0.2s; }
+.acc-header:hover { background: #f0f2f5; }
+.acc-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: all 0.3s ease; font-size: 0.88rem; color: var(--text-light); }
+.acc-body.open { padding: 16px 20px; max-height: 800px; }
+.acc-arrow { transition: transform 0.3s; }
+.acc-header.open .acc-arrow { transform: rotate(180deg); }
+
+/* Reminder panel */
+.reminder-card { background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%); border: 1px solid #ffe082; border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+.reminder-card h4 { color: #f57f17; margin-bottom: 8px; }
+.reminder-list { list-style: none; }
+.reminder-list li { padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
+.reminder-list li:last-child { border-bottom: none; }
+.reminder-toggle { position: relative; width: 44px; height: 24px; background: #ccc; border-radius: 12px; cursor: pointer; transition: background 0.3s; }
+.reminder-toggle.on { background: var(--green); }
+.reminder-toggle::after { content:''; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: white; top: 2px; left: 2px; transition: transform 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.reminder-toggle.on::after { transform: translateX(20px); }
+
+/* Suggestions */
+.suggestion-card { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border: 1px solid #a5d6a7; border-radius: var(--radius); padding: 20px; margin-bottom: 12px; }
+.suggestion-card h4 { color: var(--green); display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.suggestion-card p { font-size: 0.88rem; color: #2e7d32; }
+
+/* Quick solutions search */
+.search-box { width: 100%; padding: 14px 20px 14px 44px; border: 2px solid var(--border); border-radius: var(--radius); font-size: 0.95rem; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E") 14px center no-repeat; transition: border-color 0.2s; }
+.search-box:focus { outline: none; border-color: var(--primary); }
+
+/* Buttons */
+.btn { padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-light); }
+.btn-accent { background: var(--accent); color: white; }.btn-accent { background: var(--accent); color: white; }
+.btn-accent:hover { background: var(--accent-light); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+.btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+
+/* Role selector */
+.role-selector { display: flex; gap: 12px; margin: 16px 0; }
+.role-card { flex: 1; padding: 24px; border-radius: var(--radius); border: 2px solid var(--border); cursor: pointer; text-align: center; transition: all 0.3s; }
+.role-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.role-card.selected { border-color: var(--primary); background: #eef3f9; box-shadow: 0 4px 16px rgba(26,58,92,0.15); }
+.role-card .role-emoji { font-size: 2.5rem; margin-bottom: 8px; }
+.role-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.role-card p { font-size: 0.8rem; color: var(--text-light); }
+
+/* Toast notification */
+.toast { position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: white; padding: 16px 24px; border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0,0,0,0.2); z-index: 999; transform: translateY(120px); opacity: 0; transition: all 0.4s ease; font-size: 0.9rem; max-width: 380px; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { background: var(--green); }
+.toast.warning { background: var(--orange); }
+
+/* Modal */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center; }
+.modal-overlay.show { display: flex; }
+.modal { background: white; border-radius: 16px; padding: 32px; max-width: 560px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+.modal h2 { margin-bottom: 16px; }
+.modal-close { float: right; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-light); }
+
+/* Info boxes */
+.info-box { padding: 16px 20px; border-radius: 10px; margin: 12px 0; font-size: 0.88rem; }
+.info-box.tip { background: #e8f5e9; border-left: 4px solid var(--green); }
+.info-box.warning { background: #fff3e0; border-left: 4px solid var(--orange); }
+.info-box.info { background: #e3f2fd; border-left: 4px solid #1976d2; }
+
+/* Permissions table */
+.perm-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.85rem; }
+.perm-table th { background: var(--primary); color: white; padding: 10px 14px; text-align: left; }
+.perm-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.perm-table tr:hover { background: #f8f9fb; }
+.perm-yes { color: var(--green); font-weight: 700; }
+.perm-no { color: var(--accent); font-weight: 700; }
+
+/* Email templates */
+.email-tpl { background: #fafbfc; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 12px 0; font-family: Georgia, serif; font-size: 0.88rem; line-height: 1.7; white-space: pre-line; }
+.copy-btn { background: var(--primary); color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; float: right; }
+.copy-btn:hover { background: var(--primary-light); }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-icon">LN</div>
+      <div class="logo-text">
+        <h1>Leadership Newspapers</h1>
+        <span>WordPress Onboarding Pipeline</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" onclick="openModal('reminderModal')">&#128276; Reminders</button>
+      <button class="header-btn accent" onclick="openModal('profileModal')">&#9881; My Profile</button>
+    </div>
+  </div>
+</header>
+
+<!-- Progress -->
+<section class="progress-section">
+  <div class="progress-inner">
+    <div class="progress-info">
+      <h3 id="progressTitle">Phase 1 of 6 — Getting Started</h3>
+      <span id="progressPercent">0% Complete</span>
+    </div>
+    <div class="progress-bar-container" id="progressBar"></div>
+    <div class="progress-labels" id="progressLabels"></div>
+  </div>
+</section>
+
+<!-- Main -->
+<div class="main">
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <!-- Content Panels -->
+  <div class="content" id="contentArea">
+
+    <!-- PANEL 0: Welcome & Role Selection -->
+    <div class="panel" id="panel-0">
+      <div class="card">
+        <h2>Welcome to Leadership Newspapers</h2>
+        <p>This onboarding pipeline will guide you through everything you need to start publishing on <strong>leadership.ng</strong>. Let's begin by selecting your role.</p>
+        <div class="role-selector">
+          <div class="role-card" onclick="selectRole('author')" id="roleAuthor">
+            <div class="role-emoji">&#9997;&#65039;</div>
+            <h3>Author</h3>
+            <p>I create and submit content for editorial review</p>
+          </div>
+          <div class="role-card" onclick="selectRole('editor')" id="roleEditor">
+            <div class="role-emoji">&#128221;</div>
+            <h3>Editor</h3>
+            <p>I review, manage, and publish content across the platform</p>
+          </div>
+        </div>
+        <div id="roleConfirm" style="display:none; margin-top: 16px;">
+          <div class="info-box tip" id="roleInfo"></div>
+          <button class="btn btn-primary" onclick="goToPanel(1)" style="margin-top:12px">Continue to Account Setup &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 1: Account Setup -->
+    <div class="panel" id="panel-1">
+      <div class="card">
+        <div class="card-header">
+          <h2>Phase 1: Account Setup</h2>
+          <span class="badge badge-both">All Roles</span>
+        </div>
+        <p>Complete these steps to get your WordPress account configured and ready.</p>
+        <ul class="checklist" id="checklist1">
+          <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Receive login credentials</strong> — Check your email for your WordPress login details sent by your editor/admin.</div></li>
+          <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Log into WordPress</strong> — Go to <a href="http://leadership.ng/wp-admin" target="_blank">leadership.ng/wp-admin</a> and sign in with your credentials.</div></li>
+          <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Change your password</strong> — Navigate to Users → Your Profile and set a strong password immediately.</div></li>
+          <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Verify your role</strong> — Confirm that your role shows as "Author" or "Editor" in your profile dashboard.</div></li>
+          <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Bookmark the dashboard</strong> — Save the wp-admin URL for quick access.</div></li>
+        </ul>
+        <div class="info-box tip" style="margin-top:16px"><strong>Note:</strong> Authors cannot modify their own profile bio or image — only Editors can do that. If you need changes, contact your Editor.</div>
+        <div style="margin-top: 16px; display: flex; gap: 10px;">
+          <button class="btn btn-outline" onclick="goToPanel(0)">&#8592; Back</button>
+          <button class="btn btn-primary" onclick="goToPanel(2)">Continue to Dashboard Tour &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Dashboard Tour -->
+    <div class="panel" id="panel-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>Phase 2: Dashboard Tour</h2>
+          <span class="badge badge-both">All Roles</span>
+        </div>
+        <p>Familiarize yourself with the WordPress dashboard and the areas you'll use daily.</p>
+
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="switchTab(event, 'tour-author')">Author View</button>
+          <button class="tab-btn" onclick="switchTab(event, 'tour-editor')">Editor View</button>
+        </div>
+
+        <div class="tab-content active" id="tour-author">
+          <h3>What Authors See</h3>          <ol class="step-list">
+            <li><h4>Posts</h4><p>Where you create, edit, and manage your own drafts. You can view all posts across the newsroom (read-only for others' content).</p></li>
+            <li><h4>Media Library</h4><p>Upload images, videos, and documents to attach to your stories. All standard media types are supported.</p></li>
+            <li><h4>Tags</h4><p>Add existing tags or create new tags for your posts. Note: You <strong>cannot</strong> create new categories — only Editors can do that.</p></li>
+            <li><h4>Profile</h4><p>View your profile details. Remember: you cannot modify your own bio or profile image — request changes through your Editor.</p></li>
+          </ol>
+        </div>
+
+        <div class="tab-content" id="tour-editor">
+          <h3>What Editors See</h3>
+          <ol class="step-list">
+            <li><h4>All Posts</h4><p>Full access to create, edit, and delete any post regardless of status or author. Manage the entire content pipeline.</p></li>
+            <li><h4>Pending Review Queue</h4><p>Your primary workspace — review submissions from authors, edit content, and make publish decisions.</p></li>
+            <li><h4>Categories & Tags</h4><p>Create and manage categories and tags to organize content across the platform.</p></li>
+            <li><h4>Users / Authors</h4><p>Add new author accounts, edit author profiles including bios and images, and manage contributor access.</p></li>
+            <li><h4>Author Attribution</h4><p>Change author attribution on any post, add co-authors, and manage bylines.</p></li>
+          </ol>
+        </div>
+
+        <div class="info-box info" style="margin-top: 16px;">
+          <strong>Transparency Principle:</strong> All drafts are visible to the entire newsroom to prevent story duplication and encourage awareness across teams.
+        </div>
+
+        <div style="margin-top: 16px; display: flex; gap: 10px;">
+          <button class="btn btn-outline" onclick="goToPanel(1)">&#8592; Back</button>
+          <button class="btn btn-primary" onclick="goToPanel(3)">Continue to Workflow Tutorial &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Editorial Workflow Tutorial -->
+    <div class="panel" id="panel-3">
+      <div class="card">
+        <div class="card-header">
+          <h2>Phase 3: Editorial Workflow</h2>
+          <span class="badge badge-both">Core Training</span>
+        </div>
+        <p>This is the heart of how content moves from idea to publication at Leadership Newspapers.</p>
+
+        <!-- Visual workflow -->
+        <div class="workflow-flow">
+          <div class="wf-node wf-draft">&#9997;&#65039; DRAFT<br><small>Author creates</small></div>
+          <div class="wf-arrow">&#8594;</div>
+          <div class="wf-node wf-pending">&#128229; PENDING<br><small>Submitted for review</small></div>
+          <div class="wf-arrow">&#8594;</div>
+          <div class="wf-node wf-review">&#128270; REVIEW<br><small>Editor reviews</small></div>
+          <div class="wf-arrow">&#8594;</div>
+          <div class="wf-node wf-published">&#9989; PUBLISHED<br><small>Live on site</small></div>
+        </div>
+
+        <h3>Step-by-Step Walkthrough</h3>
+
+        <div class="accordion" id="wf1">
+          <div class="acc-header" onclick="toggleAcc('wf1')">
+            <span>1. Content Creation (Status: DRAFT)</span>
+            <span class="acc-arrow">&#9660;</span>
+          </div>
+          <div class="acc-body">
+            <p><strong>Who:</strong> Author</p>
+            <p>Write your story in the WordPress editor. Your post starts as a Draft, visible to all staff with a "Draft" label. You can freely edit, add tags, upload media, and the system will auto-save your progress. Take your time to refine before submitting.</p>
+            <div class="info-box tip"><strong>Tip:</strong> Use the preview function to see how your story will appear on the live site before submitting.</div>
+          </div>
+        </div>
+
+        <div class="accordion" id="wf2">
+          <div class="acc-header" onclick="toggleAcc('wf2')">
+            <span>2. Submission (Two Paths Available)</span>
+            <span class="acc-arrow">&#9660;</span>
+          </div>
+          <div class="acc-body">
+            <p><strong>Option A — Author Submits:</strong> Click "Submit for Review" to move your post to Pending status. It will appear in the Editor's review queue.</p>
+            <p><strong>Option B — Editor Takes Over:</strong> An Editor can intervene at any stage, edit directly, or publish immediately without waiting for formal submission.</p>
+            <div class="info-box info"><strong>Key:</strong> Editors have editorial flexibility to step in at any point in the process.</div>
+          </div>
+        </div>
+
+        <div class="accordion" id="wf3">
+          <div class="acc-header" onclick="toggleAcc('wf3')">
+            <span>3. Pending Review (Status: PENDING)</span>
+            <span class="acc-arrow">&#9660;</span>
+          </div>
+          <div class="acc-body">
+            <p>Your post appears in the Editor's review queue. As the Author, you still retain full edit access at this stage. The post is visible to all staff with a "Pending" label.</p>
+            <div class="info-box warning"><strong>Important:</strong> Even though you can still edit, coordinate with your Editor to avoid conflicting changes.</div>
+          </div>
+        </div>
+
+        <div class="accordion" id="wf4">
+          <div class="acc-header" onclick="toggleAcc('wf4')">
+            <span>4. Editor Review</span>
+            <span class="acc-arrow">&#9660;</span>
+          </div>
+          <div class="acc-body">
+            <p><strong>Who:</strong> Editor</p>
+            <p>The Editor reviews and may: edit content, headlines, and formatting; change or add authors; modify categories and tags; or return the post to the Author with revision notes.</p>
+          </div>
+        </div>
+
+        <div class="accordion" id="wf5">
+          <div class="acc-header" onclick="toggleAcc('wf5')">
+            <span>5. Decision Point</span>
+            <span class="acc-arrow">&#9660;</span>
+          </div>
+          <div class="acc-body">
+            <p><strong>If revisions needed:</strong> Status returns to DRAFT. Author edits and resubmits.</p>
+            <p><strong>If approved:</strong> Editor clicks Publish. Post goes live on site. Only Editors can edit from this point forward — the Author has read-only access to the published story.</p>
+          </div>
+        </div>
+
+        <div class="accordion" id="wf6">
+          <div class="acc-header" onclick="toggleAcc('wf6')">
+            <span>6. Post-Publication</span>
+            <span class="acc-arrow">&#9660;</span>
+          </div>
+          <div class="acc-body">
+            <p><strong>Author:</strong> Can view the live story on the site. If they spot an error, they must contact an Editor — they cannot fix it themselves.</p>
+            <p><strong>Editor:</strong> Retains full access to update the story as the news develops. Can edit published content at any time.</p>
+            <div class="info-box tip"><strong>Content Integrity Principle:</strong> Authors cannot alter published stories, protecting editorial decisions and maintaining standards.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+          <button class="btn btn-outline" onclick="goToPanel(2)">&#8592; Back</button>
+          <button class="btn btn-primary" onclick="goToPanel(4)">Continue to Permissions &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: Permissions Reference -->
+    <div class="panel" id="panel-4">
+      <div class="card">
+        <div class="card-header">
+          <h2>Phase 4: Permissions & Roles Reference</h2>
+          <span class="badge badge-both">Reference Guide</span>
+        </div>
+        <p>A complete reference of what each role can and cannot do on the platform.</p>
+
+        <table class="perm-table">
+          <thead>
+            <tr><th>Capability</th><th>Author</th><th>Editor</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Create new posts (articles, galleries, videos)</td><td class="perm-yes">&#10004; Yes</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Upload media files</td><td class="perm-yes">&#10004; Yes</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Edit own unpublished drafts</td><td class="perm-yes">&#10004; Yes</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Submit posts for review</td><td class="perm-yes">&#10004; Yes</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Add/create tags</td><td class="perm-yes">&#10004; Yes</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>View all posts & drafts (read-only)</td><td class="perm-yes">&#10004; Yes</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Publish posts directly</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Edit/delete published posts</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>            <tr><td>Edit other authors' posts</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Create categories</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Modify profile bio/image</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Change author attribution</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Add co-authors to posts</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Schedule future publication</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Add new author accounts</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Access Pending review queue</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Key Workflow Principles</h3>
+        <div class="info-box info"><strong>Transparency:</strong> All drafts are visible to the newsroom to prevent duplication and encourage awareness.</div>
+        <div class="info-box tip"><strong>Clear Authority:</strong> Only editors have publishing power, ensuring editorial standards are maintained.</div>
+        <div class="info-box warning"><strong>Content Integrity:</strong> Authors cannot alter published stories, protecting editorial decisions.</div>
+        <div class="info-box info"><strong>Editorial Flexibility:</strong> Editors can intervene at any stage without restriction.</div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+          <button class="btn btn-outline" onclick="goToPanel(3)">&#8592; Back</button>
+          <button class="btn btn-primary" onclick="goToPanel(5)">Continue to Quick Solutions &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 5: Quick Solutions & Troubleshooting -->
+    <div class="panel" id="panel-5">
+      <div class="card">
+        <div class="card-header">
+          <h2>Phase 5: Quick Solutions</h2>
+          <span class="badge badge-both">Troubleshooting</span>
+        </div>
+        <p>Search common issues or browse the FAQ below.</p>
+        <input class="search-box" type="text" id="faqSearch" placeholder="Search for a solution (e.g., 'can't publish', 'upload failed')..." oninput="filterFAQ()">
+
+        <div id="faqContainer" style="margin-top: 20px;">
+
+          <div class="accordion faq-item" data-keywords="publish can't publish button missing author" id="faq1">
+            <div class="acc-header" onclick="toggleAcc('faq1')">
+              <span>I can't find the Publish button</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>As an <strong>Author</strong>, you don't have a Publish button — that's by design. You have a <strong>"Submit for Review"</strong> button instead. Click it to send your post to the Editor's review queue. Only Editors can publish content.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="edit published post can't edit after publish" id="faq2">
+            <div class="acc-header" onclick="toggleAcc('faq2')">
+              <span>I can't edit my published story</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>Once a story is published, only Editors can make changes. If you spot an error, contact your Editor directly with the specific correction needed. This is the <strong>Content Integrity</strong> principle in action.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="category create new category can't add" id="faq3">
+            <div class="acc-header" onclick="toggleAcc('faq3')">
+              <span>I need to create a new category</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>Only Editors can create new categories. You <em>can</em> create new tags, however. If you need a new category, send a request to your Editor with the proposed category name and description.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="upload image media failed error format" id="faq4">
+            <div class="acc-header" onclick="toggleAcc('faq4')">
+              <span>My image/media upload is failing</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>Check the following: (1) File size — ensure images are under 5MB; (2) File format — use JPG, PNG, or WebP for images; (3) Internet connection — refresh and retry; (4) If issues persist, try compressing the image using a tool like TinyPNG before re-uploading.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="profile bio image photo change update author" id="faq5">
+            <div class="acc-header" onclick="toggleAcc('faq5')">
+              <span>How do I update my profile bio or photo?</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>Authors <strong>cannot</strong> modify their own profile bio or image. Contact your Editor and provide the updated bio text and/or photo. The Editor will update it for you through the Users management panel.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="coauthor co-author byline attribution multiple authors" id="faq6">
+            <div class="acc-header" onclick="toggleAcc('faq6')">
+              <span>How do I add a co-author to my story?</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>Authors cannot add co-authors or change author attribution. Contact your Editor with the name of the co-author and they will add the attribution. Editors can change author attribution and add co-authors on any post.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="pending stuck review waiting long time queue" id="faq7">
+            <div class="acc-header" onclick="toggleAcc('faq7')">
+              <span>My post has been Pending for a long time</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>Posts in Pending status are in the Editor's review queue. If it's been more than a few hours, you can: (1) Check with your Editor directly; (2) You still have full edit access to the post while it's Pending, so use that time to refine; (3) Remember that Editors may be handling multiple submissions.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="draft visible everyone see other people newsroom" id="faq8">
+            <div class="acc-header" onclick="toggleAcc('faq8')">
+              <span>Can everyone see my draft?</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>Yes. All drafts are visible to the entire newsroom (read-only for others). This is intentional — it promotes <strong>Transparency</strong> and prevents story duplication. Don't worry, other Authors cannot edit your drafts.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="revisions sent back editor returned draft revision notes" id="faq9">
+            <div class="acc-header" onclick="toggleAcc('faq9')">
+              <span>My post was sent back with revision notes</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>When an Editor returns your post, the status goes back to <strong>DRAFT</strong>. Review the Editor's notes carefully, make the requested changes, and resubmit using "Submit for Review" when ready. This is a normal part of the editorial process.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="lost work autosave recover deleted draft" id="faq10">
+            <div class="acc-header" onclick="toggleAcc('faq10')">
+              <span>I lost my work / draft disappeared</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>WordPress has auto-save enabled. Check: (1) Posts → All Posts and filter by "Draft"; (2) Look in the post editor for "Revisions" in the sidebar — you can restore earlier versions; (3) If an Editor moved your post, it may be under a different status. If truly lost, contact your Editor immediately.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="login password forgot reset locked out access" id="faq11">
+            <div class="acc-header" onclick="toggleAcc('faq11')">
+              <span>I can't log in / forgot my password</span>
+              <span class="acc-arrow">&#9660;</span>
+            </div>
+            <div class="acc-body">
+              <p>Go to <a href="http://leadership.ng/wp-login.php?action=lostpassword" target="_blank">leadership.ng/wp-login.php?action=lostpassword</a> and enter your email to receive a password reset link. If that doesn't work, contact your Editor or site administrator to reset your account.</p>
+            </div>
+          </div>
+
+          <div class="accordion faq-item" data-keywords="schedule post future date time publish later" id="faq12">
+            <div class="acc-header" onclick="toggleAcc('faq12')">
+              <span>How do I schedule a post for later?</span>
+              <span class="acc-arrow">&#9660;</span>            </div>
+            <div class="acc-body">
+              <p>Only <strong>Editors</strong> can schedule posts for future publication. As an Author, submit your post with a note in the post body or via direct message indicating the preferred publication time, and your Editor will schedule it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+          <button class="btn btn-outline" onclick="goToPanel(4)">&#8592; Back</button>
+          <button class="btn btn-primary" onclick="goToPanel(6)">Continue to Suggestions &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 6: Suggestions & Improvements -->
+    <div class="panel" id="panel-6">
+      <div class="card">
+        <div class="card-header">
+          <h2>Phase 5: Workflow Suggestions</h2>
+          <span class="badge badge-both">Improvements</span>
+        </div>
+        <p>Actionable suggestions to improve your workflow and content quality.</p>
+
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="switchTab(event, 'sug-author')">For Authors</button>
+          <button class="tab-btn" onclick="switchTab(event, 'sug-editor')">For Editors</button>
+          <button class="tab-btn" onclick="switchTab(event, 'sug-platform')">Platform-Wide</button>
+        </div>
+
+        <div class="tab-content active" id="sug-author">
+          <div class="suggestion-card">
+            <h4>&#128161; Write Headlines First</h4>
+            <p>Draft your headline before writing the story. A strong headline focuses your narrative and makes the Editor's job easier.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Use the Preview Function</h4>
+            <p>Always preview your post before submitting. Check formatting, image placement, and reading flow on both desktop and mobile views.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Tag Strategically</h4>
+            <p>Use 3–5 relevant tags per post. Check existing tags before creating new ones to avoid duplicates (e.g., "Abuja" vs "FCT").</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Compress Images Before Uploading</h4>
+            <p>Use TinyPNG or Squoosh to compress images before uploading. This speeds up page load times and reduces server storage use.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Communicate Clearly with Editors</h4>
+            <p>If your story is time-sensitive, note the urgency in your submission. If you need a co-author added, tell the Editor upfront.</p>
+          </div>
+        </div>
+
+        <div class="tab-content" id="sug-editor">
+          <div class="suggestion-card">
+            <h4>&#128161; Check the Pending Queue Regularly</h4>
+            <p>Set a schedule to review the pending queue at least 3 times daily (morning, midday, evening) to keep content flowing.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Provide Revision Notes</h4>
+            <p>When returning a post for revisions, add specific notes so the Author knows exactly what to fix. This reduces back-and-forth.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Standardize Category Structure</h4>
+            <p>Audit categories monthly. Remove unused ones and ensure consistent naming conventions across the site.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Onboard Authors Proactively</h4>
+            <p>When adding new author accounts, send them through this onboarding pipeline before they start publishing. It reduces errors and support requests.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Update Author Profiles Promptly</h4>
+            <p>Keep author bios and photos current. Readers trust bylines with professional, up-to-date author information.</p>
+          </div>
+        </div>
+
+        <div class="tab-content" id="sug-platform">
+          <div class="suggestion-card">
+            <h4>&#128161; Implement an Editorial Calendar</h4>
+            <p>Use the WordPress editorial calendar plugin to plan content across the newsroom and prevent last-minute rushes or duplicate coverage.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Set Up Slack/WhatsApp Notifications</h4>
+            <p>Integrate WordPress notifications with your newsroom's messaging platform so Editors are alerted immediately when posts are submitted.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Create Style Guide Documentation</h4>
+            <p>Develop a shared style guide covering headline conventions, image standards, tagging rules, and writing style to ensure consistency.</p>
+          </div>
+          <div class="suggestion-card">
+            <h4>&#128161; Regular Workflow Audits</h4>
+            <p>Monthly, review the pipeline for bottlenecks: How long do posts sit in Pending? Are revisions clear? Are authors struggling with specific tasks?</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+          <button class="btn btn-outline" onclick="goToPanel(5)">&#8592; Back</button>
+          <button class="btn btn-primary" onclick="goToPanel(7)">Continue to Reminders & Templates &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 7: Reminders & Email Templates -->
+    <div class="panel" id="panel-7">
+      <div class="card">
+        <div class="card-header">
+          <h2>Phase 6: Reminders & Communication</h2>
+          <span class="badge badge-both">Automation</span>
+        </div>
+        <p>Set up reminders and use these ready-made email templates for onboarding communication.</p>
+
+        <!-- Reminder Toggles -->
+        <div class="reminder-card">
+          <h4>&#128276; Onboarding Reminders</h4>
+          <p style="font-size:0.85rem; margin-bottom: 12px; color:#795548;">Toggle reminders on/off. Active reminders will appear as browser notifications (if permitted).</p>
+          <ul class="reminder-list">
+            <li><span>Daily: Check Pending review queue (Editors)</span> <div class="reminder-toggle" onclick="toggleReminder(this, 'Check the Pending review queue')"></div></li>
+            <li><span>Daily: Submit any completed drafts (Authors)</span> <div class="reminder-toggle" onclick="toggleReminder(this, 'Submit your completed drafts for review')"></div></li>
+            <li><span>Weekly: Review and update author profiles</span> <div class="reminder-toggle" onclick="toggleReminder(this, 'Review and update author profiles')"></div></li>
+            <li><span>Weekly: Audit tags and categories</span> <div class="reminder-toggle" onclick="toggleReminder(this, 'Audit tags and categories for consistency')"></div></li>
+            <li><span>Monthly: Conduct workflow efficiency review</span> <div class="reminder-toggle" onclick="toggleReminder(this, 'Conduct monthly workflow efficiency review')"></div></li>
+          </ul>
+        </div>
+
+        <h3 style="margin-top: 24px;">Email Templates</h3>
+        <p>Click "Copy" to copy any template to your clipboard, then customize with the journalist's details.</p>
+
+        <h4 style="margin-top:16px; font-size: 0.95rem;">1. Welcome Email — New Author</h4>
+        <div class="email-tpl" id="email1">
+<button class="copy-btn" onclick="copyEmail('email1')">Copy</button>Subject: Welcome to Leadership Newspapers — Your WordPress Author Account
+
+Dear [Author Name],
+
+Welcome to the Leadership Newspapers digital team! Your WordPress author account has been created and is ready for you.
+
+Login URL: http://leadership.ng/wp-admin
+Username: [username]
+Temporary Password: [password]
+
+IMPORTANT: Please change your password immediately after your first login.
+
+As an Author, you can:
+• Create and edit your own draft posts
+• Upload images and media
+• Submit posts for editorial review
+• Add and create tags
+
+Please complete the onboarding pipeline to familiarize yourself with the editorial workflow before submitting your first story.
+
+Your assigned Editor: [Editor Name] ([editor email])
+
+If you have any questions, don't hesitate to reach out.
+
+Best regards,
+[Your Name]
+Leadership Newspapers Editorial Team</div>
+
+        <h4 style="margin-top:16px; font-size: 0.95rem;">2. Welcome Email — New Editor</h4>
+        <div class="email-tpl" id="email2">
+<button class="copy-btn" onclick="copyEmail('email2')">Copy</button>Subject: Welcome to Leadership Newspapers — Your WordPress Editor Account
+
+Dear [Editor Name],
+
+Welcome to the Leadership Newspapers editorial team. Your WordPress Editor account has been set up with full editorial privileges.
+
+Login URL: http://leadership.ng/wp-admin
+Username: [username]
+Temporary Password: [password]
+
+As an Editor, you have full control over all content — including the ability to create, edit, publish, and manage posts from any author. You can also add new author accounts and manage the Pending review queue.
+
+Please review the onboarding pipeline to understand the editorial workflow and best practices for managing authors.
+
+Best regards,
+[Your Name]
+Leadership Newspapers</div>
+
+        <h4 style="margin-top:16px; font-size: 0.95rem;">3. Onboarding Reminder — Incomplete Setup</h4>
+        <div class="email-tpl" id="email3">
+<button class="copy-btn" onclick="copyEmail('email3')">Copy</button>Subject: Reminder: Complete Your WordPress Onboarding
+
+Hi [Name],
+
+This is a friendly reminder to complete your WordPress onboarding for Leadership Newspapers. You still have a few steps remaining in the pipeline.
+
+Please log in and work through the remaining phases:
+➜ http://leadership.ng/wp-admin
+
+Completing the full onboarding ensures you're familiar with the editorial workflow, permissions, and best practices before publishing.
+
+If you're experiencing any issues, check the Quick Solutions section of the onboarding guide or contact your Editor.
+
+Best regards,
+[Your Name]
+Leadership Newspapers Editorial Team</div>
+
+        <h4 style="margin-top:16px; font-size: 0.95rem;">4. Post Revision Request</h4>
+        <div class="email-tpl" id="email4">
+<button class="copy-btn" onclick="copyEmail('email4')">Copy</button>Subject: Revision Requested — "[Post Title]"
+
+Hi [Author Name],
+Your submitted post "[Post Title]" has been reviewed and requires some revisions before it can be published.
+
+Revision Notes:
+[Insert specific revision notes here]
+
+Your post has been moved back to Draft status. Please make the requested changes and resubmit for review when ready.
+
+If you have questions about the feedback, please reach out.
+
+Best regards,
+[Editor Name]
+Leadership Newspapers</div>
+
+        <h4 style="margin-top:16px; font-size: 0.95rem;">5. Post Published Notification</h4>
+        <div class="email-tpl" id="email5">
+<button class="copy-btn" onclick="copyEmail('email5')">Copy</button>Subject: Your Story is Live — "[Post Title]"
+
+Hi [Author Name],
+
+Great news! Your story "[Post Title]" has been published on Leadership Newspapers.
+
+View it live: http://leadership.ng/[post-slug]
+
+Reminder: Now that the story is published, only Editors can make changes. If you notice any errors, please contact your Editor immediately with the specific correction.
+
+Thank you for your contribution!
+
+Best regards,
+[Editor Name]
+Leadership Newspapers</div>
+
+        <div style="margin-top: 24px; display: flex; gap: 10px;">
+          <button class="btn btn-outline" onclick="goToPanel(6)">&#8592; Back</button>
+          <button class="btn btn-primary" onclick="goToPanel(8)">Finish Onboarding &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 8: Completion -->
+    <div class="panel" id="panel-8">
+      <div class="card" style="text-align: center; padding: 48px;">
+        <div style="font-size: 4rem; margin-bottom: 16px;">&#127881;</div>
+        <h2 style="font-size: 1.6rem;">Onboarding Complete!</h2>
+        <p style="font-size: 1rem; max-width: 500px; margin: 12px auto;">You've completed the Leadership Newspapers WordPress onboarding pipeline. You're ready to start <span id="completionRole">contributing</span>!</p>
+
+        <div id="completionSummary" style="text-align: left; max-width: 520px; margin: 24px auto;">
+          <h3 style="text-align:center; margin-bottom: 16px;">Quick Reference Card</h3>
+          <div class="info-box info"><strong>WordPress Login:</strong> <a href="http://leadership.ng/wp-admin" target="_blank">leadership.ng/wp-admin</a></div>
+          <div class="info-box tip" id="completionTip"></div>
+          <div class="info-box warning"><strong>Need Help?</strong> Use the Quick Solutions section (Phase 5) or contact your Editor.</div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px;">
+          <button class="btn btn-outline" onclick="goToPanel(0)">Restart Pipeline</button>
+          <button class="btn btn-primary" onclick="goToPanel(5)">Quick Solutions</button>
+          <button class="btn btn-accent" onclick="window.open('http://leadership.ng/wp-admin', '_blank')">Open WordPress</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Reminder Modal -->
+<div class="modal-overlay" id="reminderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('reminderModal')">&times;</button>
+    <h2>&#128276; Active Reminders</h2>
+    <p style="color: var(--text-light); margin-bottom: 16px;">Your enabled reminders. Browser notifications will fire at the scheduled time when this page is open.</p>
+    <div id="activeReminders"><p style="color: var(--text-light); font-style: italic;">No active reminders yet. Enable them in Phase 6.</p></div>
+    <div style="margin-top: 16px;">
+      <button class="btn btn-primary" onclick="closeModal('reminderModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('profileModal')">&times;</button>
+    <h2>&#9881; Onboarding Profile</h2>
+    <div style="margin: 16px 0;">
+      <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 4px;">Your Name</label>
+      <input type="text" id="profileName" style="width:100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem;" placeholder="Enter your full name">
+    </div>
+    <div style="margin: 16px 0;">
+      <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 4px;">Your Email</label>
+      <input type="email" id="profileEmail" style="width:100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem;" placeholder="your.email@leadership.ng">
+    </div>
+    <div style="margin: 16px 0;">
+      <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 4px;">Selected Role</label>
+      <p id="profileRole" style="padding: 10px; background: #f5f7fa; border-radius: 8px; font-size: 0.9rem;">Not selected yet</p>
+    </div>
+    <div style="margin: 16px 0;">
+      <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 4px;">Pipeline Progress</label>
+      <p id="profileProgress" style="padding: 10px; background: #f5f7fa; border-radius: 8px; font-size: 0.9rem;">0% Complete</p>
+    </div>
+    <button class="btn btn-primary" onclick="saveProfile()">Save & Close</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// State
+const panels = ['Welcome & Role Selection', 'Account Setup', 'Dashboard Tour', 'Editorial Workflow', 'Permissions Reference', 'Quick Solutions', 'Suggestions & Improvements', 'Reminders & Templates', 'Onboarding Complete'];
+let currentPanel = 0;
+let selectedRole = null;
+let completedPanels = new Set();
+let activeReminders = [];
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  buildSidebar();
+  buildProgressBar();
+  goToPanel(0);
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission();
+  }
+});
+
+function buildSidebar() {
+  const icons = ['&#127968;','&#128273;','&#128187;','&#128196;','&#128272;','&#128270;','&#128161;','&#128276;','&#127881;'];
+  const sidebar = document.getElementById('sidebar');
+  sidebar.innerHTML = panels.map((name, i) => `
+    <div class="nav-item ${i === 0 ? 'active' : ''}" onclick="goToPanel(${i})" id="nav-${i}">
+      <div class="nav-icon">${icons[i]}</div>
+      <div class="nav-label">
+        <span>${name}</span>
+        <span class="nav-sub">Phase ${i === 0 ? 'Start' : i === 8 ? 'Done' : i}</span>
+      </div>
+      <span class="check" id="check-${i}" style="display:none">&#9989;</span>
+    </div>
+  `).join('');
+}
+
+function buildProgressBar() {
+  const bar = document.getElementById('progressBar');
+  const labels = document.getElementById('progressLabels');
+  bar.innerHTML = panels.map((_, i) => `<div class="progress-step" id="pstep-${i}"></div>`).join('');
+  labels.innerHTML = panels.map((name, i) => `<span>${i === 0 ? 'Start' : i === 8 ? 'Done' : i}</span>`).join('');
+}
+
+function updateProgress() {
+  const pct = Math.round((completedPanels.size / (panels.length - 1)) * 100);
+  document.getElementById('progressPercent').textContent = pct + '% Complete';
+  document.getElementById('progressTitle').textContent = `Phase ${currentPanel === 0 ? 'Start' : currentPanel} of ${panels.length - 1} — ${panels[currentPanel]}`;
+  document.getElementById('profileProgress').textContent = pct + '% Complete';
+  panels.forEach((_, i) => {
+    const step = document.getElementById('pstep-' + i);
+    step.className = 'progress-step';
+    if (completedPanels.has(i)) step.classList.add('completed');
+    if (i === currentPanel) step.classList.add('active');
+  });
+}
+
+function goToPanel(idx) {
+  if (currentPanel > 0 && currentPanel < 8) completedPanels.add(currentPanel);
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + idx).classList.add('active');
+  document.getElementById('nav-' + idx).classList.add('active');
+  currentPanel = idx;
+  completedPanels.forEach(c => {
+    const ch = document.getElementById('check-' + c);
+    if (ch) ch.style.display = 'inline';
+  });
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (idx === 8) {
+    completedPanels.add(7);
+    document.getElementById('check-7').style.display = 'inline';
+    updateProgress();
+    if (selectedRole === 'author') {
+      document.getElementById('completionRole').textContent = 'writing and submitting stories';
+      document.getElementById('completionTip').innerHTML = '<strong>Remember:</strong> Submit for Review (not Publish). Your Editor will handle the rest!';
+    } else {
+      document.getElementById('completionRole').textContent = 'managing the editorial pipeline';
+      document.getElementById('completionTip').innerHTML = '<strong>Remember:</strong> Check the Pending queue regularly and provide clear revision notes to Authors.';
+    }
+  }
+}
+
+// Role selection
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('roleAuthor').classList.toggle('selected', role === 'author');
+  document.getElementById('roleEditor').classList.toggle('selected', role === 'editor');
+  document.getElementById('roleConfirm').style.display = 'block';
+  document.getElementById('profileRole').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+  const info = role === 'author'
+    ? 'As an <strong>Author</strong>, you\'ll create content and submit it for editorial review. You can write posts, upload media, and manage tags — but publishing is handled by your Editor.'
+    : 'As an <strong>Editor</strong>, you have full editorial control — publishing, editing any post, managing authors, creating categories, and overseeing the entire content pipeline.';
+  document.getElementById('roleInfo').innerHTML = info;
+  showToast('Role selected: ' + role.charAt(0).toUpperCase() + role.slice(1), 'success');
+}
+
+// Checklist
+function toggleCheck(li) {
+  li.classList.toggle('done');
+  const box = li.querySelector('.ck-box');
+  box.innerHTML = li.classList.contains('done') ? '&#10004;' : '';
+}
+
+// Tabs
+function switchTab(e, tabId) {
+  const row = e.target.parentElement;
+  row.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  const parent = row.parentElement;
+  parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+}
+
+// Accordions
+function toggleAcc(id) {
+  const acc = document.getElementById(id);
+  const body = acc.querySelector('.acc-body');
+  const header = acc.querySelector('.acc-header');
+  body.classList.toggle('open');
+  header.classList.toggle('open');
+}
+
+// FAQ search
+function filterFAQ() {
+  const q = document.getElementById('faqSearch').value.toLowerCase();
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const keywords = item.dataset.keywords || '';
+    const text = item.textContent.toLowerCase();
+    const match = !q || keywords.includes(q) || text.includes(q);
+    item.style.display = match ? 'block' : 'none';
+  });
+}
+
+// Reminders
+function toggleReminder(el, name) {
+  el.classList.toggle('on');
+  if (el.classList.contains('on')) {
+    activeReminders.push(name);
+    showToast('Reminder enabled: ' + name, 'success');
+    if ('Notification' in window && Notification.permission === 'granted') {
+      setTimeout(() => {
+        new Notification('Leadership Newspapers Reminder', { body: name, icon: '' });
+      }, 5000);
+    }
+  } else {
+    activeReminders = activeReminders.filter(r => r !== name);
+    showToast('Reminder disabled', 'warning');
+  }
+  updateReminderModal();
+}
+
+function updateReminderModal() {
+  const container = document.getElementById('activeReminders');
+  if (activeReminders.length === 0) {
+    container.innerHTML = '<p style="color: var(--text-light); font-style: italic;">No active reminders yet. Enable them in Phase 6.</p>';
+  } else {
+    container.innerHTML = '<ul style="list-style:none;">' + activeReminders.map(r => `<li style="padding:8px 0; border-bottom:1px solid #eee; display:flex; align-items:center; gap:8px;">&#128994; ${r}</li>`).join('') + '</ul>';
+  }
+}
+
+// Modals
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// Profile
+function saveProfile() {
+  const name = document.getElementById('profileName').value;
+  if (name) showToast('Profile saved for ' + name, 'success');
+  closeModal('profileModal');
+}
+
+// Email copy
+function copyEmail(id) {
+  const el = document.getElementById(id);
+  const text = el.textContent.replace('Copy', '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Email template copied to clipboard!', 'success');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Email template copied!', 'success');
+  });
+}
+
+// Toast
+function showToast(msg, type) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast ' + (type || '');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+  </html>
