@@ -208,7 +208,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
       </div>
     </div>
     <div class="header-actions">
-      <button class="header-btn" onclick="openModal('reminderModal')">&#128276; Reminders</button>
+      
       <button class="header-btn accent" onclick="openModal('profileModal')">&#9881; My Profile</button>
     </div>
   </div>
@@ -268,7 +268,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
         <p>Complete these steps to get your WordPress account configured and ready.</p>
         <ul class="checklist" id="checklist1">
           <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Receive login credentials</strong> — Check your email for your WordPress login details sent by your editor/admin.</div></li>
-          <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Log into WordPress</strong> — Go to <a href="http://leadership.ng/wp-admin" target="_blank">leadership.ng/wp-admin</a> and sign in with your credentials.</div></li>
+          <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Log into WordPress</strong> — Go to <a href="http://leadership.ng/postit2025" target="_blank">leadership.ng/postit2025</a> and sign in with your credentials.</div></li>
           <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Change your password</strong> — Navigate to Users → Your Profile and set a strong password immediately.</div></li>
           <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Verify your role</strong> — Confirm that your role shows as "Author" or "Editor" in your profile dashboard.</div></li>
           <li onclick="toggleCheck(this)"><div class="ck-box"></div><div class="ck-text"><strong>Bookmark the dashboard</strong> — Save the wp-admin URL for quick access.</div></li>
@@ -299,7 +299,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
           <h3>What Authors See</h3>          <ol class="step-list">
             <li><h4>Posts</h4><p>Where you create, edit, and manage your own drafts. You can view all posts across the newsroom (read-only for others' content).</p></li>
             <li><h4>Media Library</h4><p>Upload images, videos, and documents to attach to your stories. All standard media types are supported.</p></li>
-            <li><h4>Tags</h4><p>Add existing tags or create new tags for your posts. Note: You <strong>cannot</strong> create new categories — only Editors can do that.</p></li>
+            <li><h4>Categories & Tags</h4><p>Select existing categories and add tags to your posts. To create a <strong>new</strong> category, contact your Editor.</p></li>
             <li><h4>Profile</h4><p>View your profile details. Remember: you cannot modify your own bio or profile image — request changes through your Editor.</p></li>
           </ol>
         </div>
@@ -309,7 +309,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
           <ol class="step-list">
             <li><h4>All Posts</h4><p>Full access to create, edit, and delete any post regardless of status or author. Manage the entire content pipeline.</p></li>
             <li><h4>Pending Review Queue</h4><p>Your primary workspace — review submissions from authors, edit content, and make publish decisions.</p></li>
-            <li><h4>Categories & Tags</h4><p>Create and manage categories and tags to organize content across the platform.</p></li>
+            <li><h4>Categories & Tags</h4><p>Create and manage categories and tags to organize content. Only Editors can create <strong>new</strong> categories; Authors can select from existing ones.</p></li>
             <li><h4>Users / Authors</h4><p>Add new author accounts, edit author profiles including bios and images, and manage contributor access.</p></li>
             <li><h4>Author Attribution</h4><p>Change author attribution on any post, add co-authors, and manage bylines.</p></li>
           </ol>
@@ -446,7 +446,8 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
             <tr><td>View all posts & drafts (read-only)</td><td class="perm-yes">&#10004; Yes</td><td class="perm-yes">&#10004; Yes</td></tr>
             <tr><td>Publish posts directly</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
             <tr><td>Edit/delete published posts</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>            <tr><td>Edit other authors' posts</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
-            <tr><td>Create categories</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
+            <tr><td>Select existing categories</td><td class="perm-yes">&#10004; Yes</td><td class="perm-yes">&#10004; Yes</td></tr>
+<tr><td>Create new categories</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
             <tr><td>Modify profile bio/image</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
             <tr><td>Change author attribution</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
             <tr><td>Add co-authors to posts</td><td class="perm-no">&#10008; No</td><td class="perm-yes">&#10004; Yes</td></tr>
@@ -506,9 +507,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
               <span>I need to create a new category</span>
               <span class="acc-arrow">&#9660;</span>
             </div>
-            <div class="acc-body">
-              <p>Only Editors can create new categories. You <em>can</em> create new tags, however. If you need a new category, send a request to your Editor with the proposed category name and description.</p>
-            </div>
+            <div class="acc-body"><p>Both Authors and Editors can select existing categories. However, only Editors can create <strong>new</strong> categories. If you need a new category, send a request to your Editor with the proposed category name and description.</p></div>
           </div>
 
           <div class="accordion faq-item" data-keywords="upload image media failed error format" id="faq4">
@@ -587,7 +586,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
               <span class="acc-arrow">&#9660;</span>
             </div>
             <div class="acc-body">
-              <p>Go to <a href="http://leadership.ng/wp-login.php?action=lostpassword" target="_blank">leadership.ng/wp-login.php?action=lostpassword</a> and enter your email to receive a password reset link. If that doesn't work, contact your Editor or site administrator to reset your account.</p>
+              <p>Contact your Editor or site administrator to reset your account.</p>
             </div>
           </div>
 
@@ -620,7 +619,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
         <div class="tab-row">
           <button class="tab-btn active" onclick="switchTab(event, 'sug-author')">For Authors</button>
           <button class="tab-btn" onclick="switchTab(event, 'sug-editor')">For Editors</button>
-          <button class="tab-btn" onclick="switchTab(event, 'sug-platform')">Platform-Wide</button>
+          
         </div>
 
         <div class="tab-content active" id="sug-author">
@@ -669,34 +668,17 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
           </div>
         </div>
 
-        <div class="tab-content" id="sug-platform">
-          <div class="suggestion-card">
-            <h4>&#128161; Implement an Editorial Calendar</h4>
-            <p>Use the WordPress editorial calendar plugin to plan content across the newsroom and prevent last-minute rushes or duplicate coverage.</p>
-          </div>
-          <div class="suggestion-card">
-            <h4>&#128161; Set Up Slack/WhatsApp Notifications</h4>
-            <p>Integrate WordPress notifications with your newsroom's messaging platform so Editors are alerted immediately when posts are submitted.</p>
-          </div>
-          <div class="suggestion-card">
-            <h4>&#128161; Create Style Guide Documentation</h4>
-            <p>Develop a shared style guide covering headline conventions, image standards, tagging rules, and writing style to ensure consistency.</p>
-          </div>
-          <div class="suggestion-card">
-            <h4>&#128161; Regular Workflow Audits</h4>
-            <p>Monthly, review the pipeline for bottlenecks: How long do posts sit in Pending? Are revisions clear? Are authors struggling with specific tasks?</p>
-          </div>
-        </div>
+        
 
         <div style="margin-top: 20px; display: flex; gap: 10px;">
           <button class="btn btn-outline" onclick="goToPanel(5)">&#8592; Back</button>
-          <button class="btn btn-primary" onclick="goToPanel(7)">Continue to Reminders & Templates &#8594;</button>
+          <button class="btn btn-primary" onclick="goToPanel(8)">Continue to Reminders & Templates &#8594;</button>
         </div>
       </div>
     </div>
 
     <!-- PANEL 7: Reminders & Email Templates -->
-    <div class="panel" id="panel-7">
+    <div class="panel" id="panel-7" style="display:none !important;">
       <div class="card">
         <div class="card-header">
           <h2>Phase 6: Reminders & Communication</h2>
@@ -728,7 +710,7 @@ Dear [Author Name],
 
 Welcome to the Leadership Newspapers digital team! Your WordPress author account has been created and is ready for you.
 
-Login URL: http://leadership.ng/wp-admin
+Login URL: http://leadership.ng/postit2025
 Username: [username]
 Temporary Password: [password]
 
@@ -758,7 +740,7 @@ Dear [Editor Name],
 
 Welcome to the Leadership Newspapers editorial team. Your WordPress Editor account has been set up with full editorial privileges.
 
-Login URL: http://leadership.ng/wp-admin
+Login URL: http://leadership.ng/postit2025
 Username: [username]
 Temporary Password: [password]
 
@@ -779,7 +761,7 @@ Hi [Name],
 This is a friendly reminder to complete your WordPress onboarding for Leadership Newspapers. You still have a few steps remaining in the pipeline.
 
 Please log in and work through the remaining phases:
-➜ http://leadership.ng/wp-admin
+➜ http://leadership.ng/postit2025
 
 Completing the full onboarding ensures you're familiar with the editorial workflow, permissions, and best practices before publishing.
 
@@ -841,7 +823,7 @@ Leadership Newspapers</div>
 
         <div id="completionSummary" style="text-align: left; max-width: 520px; margin: 24px auto;">
           <h3 style="text-align:center; margin-bottom: 16px;">Quick Reference Card</h3>
-          <div class="info-box info"><strong>WordPress Login:</strong> <a href="http://leadership.ng/wp-admin" target="_blank">leadership.ng/wp-admin</a></div>
+          <div class="info-box info"><strong>WordPress Login:</strong> <a href="http://leadership.ng/postit2025" target="_blank">leadership.ng/postit2025</a></div>
           <div class="info-box tip" id="completionTip"></div>
           <div class="info-box warning"><strong>Need Help?</strong> Use the Quick Solutions section (Phase 5) or contact your Editor.</div>
         </div>
@@ -849,7 +831,7 @@ Leadership Newspapers</div>
         <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px;">
           <button class="btn btn-outline" onclick="goToPanel(0)">Restart Pipeline</button>
           <button class="btn btn-primary" onclick="goToPanel(5)">Quick Solutions</button>
-          <button class="btn btn-accent" onclick="window.open('http://leadership.ng/wp-admin', '_blank')">Open WordPress</button>
+          <button class="btn btn-accent" onclick="window.open('http://leadership.ng/postit2025', '_blank')">Open WordPress</button>
         </div>
       </div>
     </div>
@@ -900,7 +882,7 @@ Leadership Newspapers</div>
 
 <script>
 // State
-const panels = ['Welcome & Role Selection', 'Account Setup', 'Dashboard Tour', 'Editorial Workflow', 'Permissions Reference', 'Quick Solutions', 'Suggestions & Improvements', 'Reminders & Templates', 'Onboarding Complete'];
+const panels = ['Welcome & Role Selection', 'Account Setup', 'Dashboard Tour', 'Editorial Workflow', 'Permissions Reference', 'Quick Solutions', 'Suggestions & Improvements', '', 'Onboarding Complete'];
 let currentPanel = 0;
 let selectedRole = null;
 let completedPanels = new Set();
@@ -919,7 +901,9 @@ document.addEventListener('DOMContentLoaded', () => {
 function buildSidebar() {
   const icons = ['&#127968;','&#128273;','&#128187;','&#128196;','&#128272;','&#128270;','&#128161;','&#128276;','&#127881;'];
   const sidebar = document.getElementById('sidebar');
-  sidebar.innerHTML = panels.map((name, i) => `
+  sidebar.innerHTML = panels.map((name, i) => {
+      if (!name) return '';
+      return `
     <div class="nav-item ${i === 0 ? 'active' : ''}" onclick="goToPanel(${i})" id="nav-${i}">
       <div class="nav-icon">${icons[i]}</div>
       <div class="nav-label">
@@ -928,14 +912,15 @@ function buildSidebar() {
       </div>
       <span class="check" id="check-${i}" style="display:none">&#9989;</span>
     </div>
-  `).join('');
+  `;
+    }).join('');
 }
 
 function buildProgressBar() {
   const bar = document.getElementById('progressBar');
   const labels = document.getElementById('progressLabels');
-  bar.innerHTML = panels.map((_, i) => `<div class="progress-step" id="pstep-${i}"></div>`).join('');
-  labels.innerHTML = panels.map((name, i) => `<span>${i === 0 ? 'Start' : i === 8 ? 'Done' : i}</span>`).join('');
+  bar.innerHTML = panels.map((name, i) => name ? `<div class="progress-step" id="pstep-${i}"></div>` : '').join('');
+  labels.innerHTML = panels.map((name, i) => name ? `<span>${i === 0 ? 'Start' : i === 8 ? 'Done' : i}</span>` : '').join('');
 }
 
 function updateProgress() {
@@ -965,8 +950,8 @@ function goToPanel(idx) {
   updateProgress();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (idx === 8) {
-    completedPanels.add(7);
-    document.getElementById('check-7').style.display = 'inline';
+    completedPanels.add(6);
+    document.getElementById('check-6').style.display = 'inline';
     updateProgress();
     if (selectedRole === 'author') {
       document.getElementById('completionRole').textContent = 'writing and submitting stories';
